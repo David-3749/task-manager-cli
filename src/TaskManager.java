@@ -38,4 +38,40 @@ public class TaskManager {
         }
         return null;
     }
+
+    public boolean completeTask(int id) {
+        Task task = findTaskById(id);
+        if (task == null) {
+            return false;
+        }
+        task.markAsCompleted();
+        return true;
+    }
+
+    public boolean reopenTask(int id) {
+        Task task = findTaskById(id);
+        if (task == null) {
+            return false;
+        }
+        task.markAsPending();
+        return true;
+    }
+
+    public boolean deleteTask(int id) {
+        Task task = findTaskById(id);
+        if (task == null) {
+            return false;
+        }
+        return tasks.remove(task);
+    }
+
+    public boolean editTask(int id, String title, String description) {
+        Task task = findTaskById(id);
+        if (task == null) {
+            return false;
+        }
+        task.setTitle(title);
+        task.setDescription(description);
+        return true;
+    }
 }

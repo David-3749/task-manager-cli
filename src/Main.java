@@ -2,22 +2,20 @@ public class Main {
     public static void main(String[] args) {
 
         TaskManager manager = new TaskManager();
-        manager.listTasks();
 
         manager.addTask("Study Java", "Learn ArrayList");
-        manager.addTask("Go to the gym", "Train legs");
+        manager.addTask("Gym", "Train legs");
         manager.addTask("Read", "Read 20 pages");
 
-        manager.listTasks();
+        manager.completeTask(1);
+        manager.deleteTask(2);
+        manager.editTask(3, "Read", "Read 50 pages");
 
-        System.out.println("Total tasks: " + manager.getTaskCount());
-
-        Task task = manager.findTaskById(2);
-
-        if (task != null) {
-            task.markAsCompleted();
-        }
+        manager.addTask("Shopping", "Buy groceries");
 
         manager.listTasks();
+
+        System.out.println(manager.getTaskCount());
+        System.out.println(manager.completeTask(99));
     }
 }
