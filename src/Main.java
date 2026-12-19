@@ -1,15 +1,23 @@
 public class Main {
     public static void main(String[] args) {
-        Task task = new Task(1, "Study Java", "Learn ArrayList");
 
-        System.out.println(task);
+        TaskManager manager = new TaskManager();
+        manager.listTasks();
 
-        task.markAsCompleted();
+        manager.addTask("Study Java", "Learn ArrayList");
+        manager.addTask("Go to the gym", "Train legs");
+        manager.addTask("Read", "Read 20 pages");
 
-        System.out.println(task);
+        manager.listTasks();
 
-        task.markAsPending();
+        System.out.println("Total tasks: " + manager.getTaskCount());
 
-        System.out.println(task);
+        Task task = manager.findTaskById(2);
+
+        if (task != null) {
+            task.markAsCompleted();
+        }
+
+        manager.listTasks();
     }
 }
