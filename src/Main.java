@@ -7,7 +7,7 @@ public class Main {
         int option = 0;
         while (option != 7) {
             showMenu();
-            option = Integer.parseInt(scanner.nextLine());
+            option = readInt(scanner, "Select an option: ");
             switch (option) {
                 case 1 -> addTask(scanner, manager);
                 case 2 -> manager.listTasks();
@@ -39,13 +39,22 @@ public class Main {
                 6. Delete task
                 7. Exit
                 """);
-
-        System.out.print("Select an option: ");
     }
 
     private static int readTaskId(Scanner scanner) {
-        System.out.print("\nEnter task ID: ");
-        return Integer.parseInt(scanner.nextLine());
+        return readInt(scanner, "\nEnter task ID: ");
+    }
+
+    private static int readInt(Scanner scanner, String message) {
+        while (true) {
+            System.out.print(message);
+            String number = scanner.nextLine().strip();
+            try {
+                return Integer.parseInt(number);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number.");
+            }
+        }
     }
 
     private static void addTask(Scanner scanner, TaskManager manager) {
@@ -64,7 +73,7 @@ public class Main {
     private static void completeTask(Scanner scanner, TaskManager manager) {
         int id = readTaskId(scanner);
         if (!manager.completeTask(id)) {
-            System.out.println("Task not found");
+            System.out.println("Task not found.");
             return;
         }
         System.out.println("Task with ID: " + id + " was marked as completed\n");
@@ -74,7 +83,7 @@ public class Main {
     private static void reopenTask(Scanner scanner, TaskManager manager) {
         int id = readTaskId(scanner);
         if (!manager.reopenTask(id)) {
-            System.out.println("Task not found");
+            System.out.println("Task not found.");
             return;
         }
         System.out.println("Task with ID: " + id + " was reopened\n");
@@ -89,10 +98,7 @@ public class Main {
             return;
         }
         if (task.getId() == id) {
-            System.out.println("Task found\n");
-        } else {
-            System.out.println("Task not found");
-            return;
+            System.out.println("Task found.\n");
         }
         System.out.print("Enter new task title: ");
         String title = scanner.nextLine();
