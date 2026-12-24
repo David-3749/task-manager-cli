@@ -1,6 +1,9 @@
 import java.util.Scanner;
 
 public class Main {
+    private static final int MIN_TITLE_LENGTH = 3;
+    private static final int MAX_TITLE_LENGTH = 100;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         TaskManager manager = new TaskManager();
@@ -42,7 +45,13 @@ public class Main {
     }
 
     private static int readTaskId(Scanner scanner) {
-        return readInt(scanner, "\nEnter task ID: ");
+        while (true) {
+            int id = readInt(scanner, "\nEnter task ID: ");
+            if (id > 0) {
+                return id;
+            }
+            System.out.println("Task ID must be greater than zero.");
+        }
     }
 
     private static int readInt(Scanner scanner, String message) {
@@ -52,14 +61,31 @@ public class Main {
             try {
                 return Integer.parseInt(number);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid number.");
+                System.out.println("Invalid input. Please enter a valid integer.");
+            }
+        }
+    }
+
+    private static String readTitle(Scanner scanner) {
+        while (true) {
+            System.out.print("\nEnter task title: ");
+            String title = scanner.nextLine().strip();
+            if (title.isEmpty()) {
+                System.out.println("Title cannot be empty.");
+            } else if (title.length() < MIN_TITLE_LENGTH) {
+                System.out.println("Title must contain at least "
+                        + MIN_TITLE_LENGTH + " characters.");
+            } else if (title.length() > MAX_TITLE_LENGTH) {
+                System.out.println("Title must contain at most "
+                        + MAX_TITLE_LENGTH + " characters.");
+            } else {
+                return title;
             }
         }
     }
 
     private static void addTask(Scanner scanner, TaskManager manager) {
-        System.out.print("\nEnter task title: ");
-        String title = scanner.nextLine();
+        String title = readTitle(scanner);
 
         System.out.print("Enter task description: ");
         String description = scanner.nextLine();
@@ -92,16 +118,13 @@ public class Main {
 
     private static void editTask(Scanner scanner, TaskManager manager) {
         int id = readTaskId(scanner);
-        Task task = manager.findTaskById(id);
-        if (task == null) {
+        if (manager.findTaskById(id) == null) {
             System.out.println("Task not found.");
             return;
         }
-        if (task.getId() == id) {
-            System.out.println("Task found.\n");
-        }
-        System.out.print("Enter new task title: ");
-        String title = scanner.nextLine();
+        System.out.println("Task found.\n");
+
+        String title = readTitle(scanner);
         System.out.print("Enter new task description: ");
         String description = scanner.nextLine();
         manager.editTask(id, title, description);
@@ -111,7 +134,7 @@ public class Main {
     private static void deleteTask(Scanner scanner, TaskManager manager) {
         int id = readTaskId(scanner);
         if (!manager.deleteTask(id)) {
-            System.out.println("Task not found");
+            System.out.println("Task not found.");
             return;
         }
         System.out.println("Task " + id + " deleted successfully.");
