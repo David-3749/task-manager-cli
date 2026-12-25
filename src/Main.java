@@ -1,8 +1,6 @@
 import java.util.Scanner;
 
 public class Main {
-    private static final int MIN_TITLE_LENGTH = 3;
-    private static final int MAX_TITLE_LENGTH = 100;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -70,16 +68,11 @@ public class Main {
         while (true) {
             System.out.print("\nEnter task title: ");
             String title = scanner.nextLine().strip();
-            if (title.isEmpty()) {
-                System.out.println("Title cannot be empty.");
-            } else if (title.length() < MIN_TITLE_LENGTH) {
-                System.out.println("Title must contain at least "
-                        + MIN_TITLE_LENGTH + " characters.");
-            } else if (title.length() > MAX_TITLE_LENGTH) {
-                System.out.println("Title must contain at most "
-                        + MAX_TITLE_LENGTH + " characters.");
-            } else {
-                return title;
+
+            try {
+                return Task.validateTitle(title);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
